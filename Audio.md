@@ -37,7 +37,7 @@ A contiguous list of sound definitions. The total number of definitions is calcu
 Size: 0xE
 | Offset | Size | Type | Description |
 |-|-|-|-|
-| 0x0 | 0x2 | u16 | Bit 15 = Is MP3, Bits 14-0 = sound ID |
+| 0x0 | 0x2 | u16 | Bit 15 = Is MP3*, Bits 14-0 = sound ID |
 | 0x2 | 0x1 | u8 | Volume |
 | 0x3 | 0x1 | u8 |  |
 | 0x4 | 0x1 | u8 | Pitch (100 = base pitch, a value of 0 is defaulted to 100) |
@@ -47,6 +47,8 @@ Size: 0xE
 | 0x8 | 0x2 | u16 |  |
 | 0xA | 0x2 | u16 | Falloff near (max volume used when within this radius) |
 | 0xC | 0x2 | u16 | Falloff far (0 volume used when outside this radius) |
+
+\* MPEG sound IDs within a sound definition start counting at 1 instead of 0. Non-MPEG sound IDs start at 0.
 
 ### ALSeqFile
 A standard libnaudio `ALSeqFile` structure. See the libnaudio headers for more information. 
@@ -126,3 +128,16 @@ MUSIC.tab maps out the locations of the music `ALBankFile` and wave table in MUS
 
 ## MUSIC.bin
 MUSIC.bin contains a single libnaudio `ALBankFile` (including all child structures) at the start of the file and is followed by the bank file's wave table data. Refer to [MUSIC.tab](#musictab) for the exact offsets.
+
+## MPEG.tab
+MPEG.tab lists the start offsets of each MPEG file in MPEG.bin. The total number of MPEG files can be found by calculating `(tabFileSize / 4) - 1`.
+
+| Offset | Size | Type | Description |
+|-|-|-|-|
+| 0x0 | 0x4 | u32 | MPEG file 1 offset |
+| ... | ... | ... | etc... |
+| ... | 0x4 | u32 | End offset of last file |
+
+## MPEG.bin
+MPEG.bin is a contiguous list of MPEG files. The offset of each MPEG file is 4 byte aligned. See [MPEG.tab](#mpegtab) for the offsets of each file. The size of each file is calculated by subtracting the offset from the offset of the next file (i.e. `size = mpegTab[i + 1] - mpegTab[i]`).
+

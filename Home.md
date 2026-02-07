@@ -21,8 +21,8 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 5 | 05 | [AMBIENT.bin](Audio#ambientbin) |
 | 6 | 06 | [MUSIC.tab](Audio#musictab) |
 | 7 | 07 | [MUSIC.bin](Audio#musicbin) |
-| 8 | 08 | MPEG.tab |
-| 9 | 09 | MPEG.bin |
+| 8 | 08 | [MPEG.tab](Audio#mpegtab) |
+| 9 | 09 | [MPEG.bin](Audio#mpegbin) |
 | 10 | 0A | MUSICACTIONS.bin |
 | 11 | 0B | CAMACTIONS.bin |
 | 12 | 0C | LACTIONS.bin |
