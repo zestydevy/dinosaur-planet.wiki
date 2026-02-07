@@ -13,14 +13,14 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 ### Files
 | # (dec) | # (hex) | Name |
 |-|-|-|
-| 0 | 00 | [AUDIO.tab](Audio.md#audiotab) |
-| 1 | 01 | [AUDIO.bin](Audio.md#audiobin) |
-| 2 | 02 | SFX.tab |
-| 3 | 03 | SFX.bin |
-| 4 | 04 | AMBIENT.tab |
-| 5 | 05 | AMBIENT.bin |
-| 6 | 06 | MUSIC.tab |
-| 7 | 07 | MUSIC.bin |
+| 0 | 00 | [AUDIO.tab](Audio#audiotab) |
+| 1 | 01 | [AUDIO.bin](Audio#audiobin) |
+| 2 | 02 | [SFX.tab](Audio#sfxtab) |
+| 3 | 03 | [SFX.bin](Audio#sfxbin) |
+| 4 | 04 | [AMBIENT.tab](Audio#ambienttab) |
+| 5 | 05 | [AMBIENT.bin](Audio#ambientbin) |
+| 6 | 06 | [MUSIC.tab](Audio#musictab) |
+| 7 | 07 | [MUSIC.bin](Audio#musicbin) |
 | 8 | 08 | MPEG.tab |
 | 9 | 09 | MPEG.bin |
 | 10 | 0A | MUSICACTIONS.bin |

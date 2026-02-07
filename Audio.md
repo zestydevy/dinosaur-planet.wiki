@@ -2,6 +2,12 @@
 
 - [AUDIO.tab](#audiotab)
 - [AUDIO.bin](#audiobin)
+- [SFX.tab](#sfxtab)
+- [SFX.bin](#sfxbin)
+- [AMBIENT.tab](#ambienttab)
+- [AMBIENT.bin](#ambientbin)
+- [MUSIC.tab](#musictab)
+- [MUSIC.bin](#musicbin)
 
 ## AUDIO.tab
 | Offset | Size | Type | Description |
@@ -48,7 +54,7 @@ A standard libnaudio `ALSeqFile` structure. See the libnaudio headers for more i
 In AUDIO.bin, the actual data for each sequence follows the `ALSeqFile` structure. Note that the address of the data for each individual sequence is aligned to 4 bytes.
 
 ### Audio Effect
-An audio Library (libnaudio) effect as described by the N64 Programming Manual in chapter 17.
+An Audio Library (libnaudio) effect as described by the N64 Programming Manual, Chapter 17.
 
 Note: Exactly 0x18C bytes is reserved in AUDIO.bin for each individual audio effect, even though the actual effects take up much less space in practice.
 
@@ -72,12 +78,51 @@ Note: Exactly 0x18C bytes is reserved in AUDIO.bin for each individual audio eff
 
 
 ### AL FX Table
-Contains the AUDIO.tab index of the 2nd audio effect.
-
-A side effect of this is that indexing the audio effects relative to this value results in the index of -1 pointing to the first effect, which is the only empty effect.
+Contains the AUDIO.tab index of the 2nd audio effect. A side effect of this is that indexing the audio effects relative to this value results in the index of -1 pointing to the first effect, which is the only empty effect.
 
 #### AL FX Table Structure
 Size: 0x4
 | Offset | Size | Type | Description |
 |-|-|-|-|
 | 0x0 | 0x4 | u32 | AUDIO.tab index of the 2nd audio effect. |
+
+## SFX.tab
+SFX.tab maps out the locations of the SFX `ALBankFile` and wave table in SFX.bin.
+
+| Offset | Size | Type | Description |
+|-|-|-|-|
+| 0x0 | 0x4 | u32 | Bank file start offset |
+| 0x4 | 0x4 | u32 | Wavetable start offset / bank file end offset |
+| 0x8 | 0x4 | u32 | Wavetable end offset |
+| 0xC | 0x4 | u32 | EOF (0xFFFFFFFF) |
+
+## SFX.bin
+SFX.bin contains a single libnaudio `ALBankFile` (including all child structures) at the start of the file and is followed by the bank file's wave table data. Refer to [SFX.tab](#sfxtab) for the exact offsets.
+
+The SFX bank file is expected to contain a single bank with a single instrument, where each sound effect is a sound in the instrument. Note that the game interprets the `ALEnvelope` and `ALKeyMap` structures differently for SFX compared to how sequences interpret them.
+
+## AMBIENT.tab
+AMBIENT.tab maps out the locations of the ambience `ALBankFile` and wave table in AMBIENT.bin.
+
+| Offset | Size | Type | Description |
+|-|-|-|-|
+| 0x0 | 0x4 | u32 | Bank file start offset |
+| 0x4 | 0x4 | u32 | Wavetable start offset / bank file end offset |
+| 0x8 | 0x4 | u32 | Wavetable end offset |
+| 0xC | 0x4 | u32 | EOF (0xFFFFFFFF) |
+
+## AMBIENT.bin
+AMBIENT.bin contains a single libnaudio `ALBankFile` (including all child structures) at the start of the file and is followed by the bank file's wave table data. Refer to [AMBIENT.tab](#ambienttab) for the exact offsets.
+
+## MUSIC.tab
+MUSIC.tab maps out the locations of the music `ALBankFile` and wave table in MUSIC.bin.
+
+| Offset | Size | Type | Description |
+|-|-|-|-|
+| 0x0 | 0x4 | u32 | Bank file start offset |
+| 0x4 | 0x4 | u32 | Wavetable start offset / bank file end offset |
+| 0x8 | 0x4 | u32 | Wavetable end offset |
+| 0xC | 0x4 | u32 | EOF (0xFFFFFFFF) |
+
+## MUSIC.bin
+MUSIC.bin contains a single libnaudio `ALBankFile` (including all child structures) at the start of the file and is followed by the bank file's wave table data. Refer to [MUSIC.tab](#musictab) for the exact offsets.
