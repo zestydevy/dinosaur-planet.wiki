@@ -8,6 +8,8 @@
 - [AMBIENT.bin](#ambientbin)
 - [MUSIC.tab](#musictab)
 - [MUSIC.bin](#musicbin)
+- [MPEG.tab](#mpegtab)
+- [MPEG.bin](#mpegbin)
 
 ## AUDIO.tab
 | Offset | Size | Type | Description |
