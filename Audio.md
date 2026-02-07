@@ -1,5 +1,3 @@
-# Audio
-
 - [AUDIO.tab](#audiotab)
 - [AUDIO.bin](#audiobin)
 - [SFX.tab](#sfxtab)
