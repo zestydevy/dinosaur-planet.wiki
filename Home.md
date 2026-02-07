@@ -1,1 +1,89 @@
 Welcome to the dinosaur-planet wiki!
+
+## File system
+The game contains a "file system" for assets at ROM offset `0xA4970`. The file system starts with [`FS.tab`](#fstab), which is a table of offsets for each top-level file.
+
+### FS.tab
+| Offset | Size | Type | Description |
+|-|-|-|-|
+| 0x0 | 0x4 | u32 | File count |
+| 0x4 | ... | u32\[count\] | Offset of each file, relative to the end of FS.tab |
+| ... | 0x4 | u32 | End offset of last file |
+
+### Files
+| # (dec) | # (hex) | Name |
+|-|-|-|
+| 0 | 00 | [AUDIO.tab](Audio.md#audiotab) |
+| 1 | 01 | [AUDIO.bin](Audio.md#audiobin) |
+| 2 | 02 | SFX.tab |
+| 3 | 03 | SFX.bin |
+| 4 | 04 | AMBIENT.tab |
+| 5 | 05 | AMBIENT.bin |
+| 6 | 06 | MUSIC.tab |
+| 7 | 07 | MUSIC.bin |
+| 8 | 08 | MPEG.tab |
+| 9 | 09 | MPEG.bin |
+| 10 | 0A | MUSICACTIONS.bin |
+| 11 | 0B | CAMACTIONS.bin |
+| 12 | 0C | LACTIONS.bin |
+| 13 | 0D | ANIMCURVES.bin |
+| 14 | 0E | ANIMCURVES.tab |
+| 15 | 0F | OBJSEQ2CURVE.tab |
+| 16 | 10 | FONTS.bin |
+| 17 | 11 | CACHEFON.bin |
+| 18 | 12 | CACHEFON2.bin |
+| 19 | 13 | GAMETEXT.bin |
+| 20 | 14 | GAMETEXT.tab |
+| 21 | 15 | GLOBALMAP.bin |
+| 22 | 16 | TABLES.bin |
+| 23 | 17 | TABLES.tab |
+| 24 | 18 | SCREENS.bin |
+| 25 | 19 | SCREENS.tab |
+| 26 | 1A | FILE_1A.bin |
+| 27 | 1B | FILE_1B.tab |
+| 28 | 1C | VOXMAP.tab |
+| 29 | 1D | VOXMAP.bin |
+| 30 | 1E | WARPTAB.bin |
+| 31 | 1F | MAPS.bin |
+| 32 | 20 | MAPS.tab |
+| 33 | 21 | MAPINFO.bin |
+| 34 | 22 | MAPSETUP.bin |
+| 35 | 23 | MAPSETUP.tab |
+| 36 | 24 | TEX1.bin |
+| 37 | 25 | TEX1.tab |
+| 38 | 26 | TEXTABLE.bin |
+| 39 | 27 | TEX0.bin |
+| 40 | 28 | TEX0.tab |
+| 41 | 29 | BLOCKS.bin |
+| 42 | 2A | BLOCKS.tab |
+| 43 | 2B | TRKBLK.bin |
+| 44 | 2C | HITS.bin |
+| 45 | 2D | HITS.tab |
+| 46 | 2E | MODELS.tab |
+| 47 | 2F | MODELS.bin |
+| 48 | 30 | MODELIND.bin |
+| 49 | 31 | MODANIM.tab |
+| 50 | 32 | MODANIM.bin |
+| 51 | 33 | ANIM.tab |
+| 52 | 34 | ANIM.bin |
+| 53 | 35 | AMAP.tab |
+| 54 | 36 | AMAP.bin |
+| 55 | 37 | BITTABLE.bin |
+| 56 | 38 | WEAPONDATA.bin |
+| 57 | 39 | VOXOBJ.tab |
+| 58 | 3A | VOXOBJ.bin |
+| 59 | 3B | MODLINES.bin |
+| 60 | 3C | MODLINES.tab |
+| 61 | 3D | SAVEGAME.bin |
+| 62 | 3E | SAVEGAME.tab |
+| 63 | 3F | OBJSEQ.bin |
+| 64 | 40 | OBJSEQ.tab |
+| 65 | 41 | OBJECTS.tab |
+| 66 | 42 | OBJECTS.bin |
+| 67 | 43 | OBJINDEX.bin |
+| 68 | 44 | OBJEVENT.bin |
+| 69 | 45 | OBJHITS.bin |
+| 70 | 46 | DLLS.bin |
+| 71 | 47 | DLLS.tab |
+| 72 | 48 | DLLSIMPORTTAB.bin |
+| 73 | 49 | ENVFXACT.bin |
