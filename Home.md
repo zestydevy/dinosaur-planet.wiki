@@ -83,7 +83,7 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 67 | 43 | OBJINDEX.bin |
 | 68 | 44 | OBJEVENT.bin |
 | 69 | 45 | OBJHITS.bin |
-| 70 | 46 | DLLS.bin |
-| 71 | 47 | DLLS.tab |
-| 72 | 48 | DLLSIMPORTTAB.bin |
+| 70 | 46 | [DLLS.bin](DLLs#dllsbin) |
+| 71 | 47 | [DLLS.tab](DLLs#dllstab) |
+| 72 | 48 | [DLLSIMPORTTAB.bin](DLLs#dllsimporttabbin) |
 | 73 | 49 | ENVFXACT.bin |
