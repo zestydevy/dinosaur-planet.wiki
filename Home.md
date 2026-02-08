@@ -43,7 +43,7 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 27 | 1B | FILE_1B.tab |
 | 28 | 1C | VOXMAP.tab |
 | 29 | 1D | VOXMAP.bin |
-| 30 | 1E | WARPTAB.bin |
+| 30 | 1E | [WARPTAB.bin](Warps#warptabbin) |
 | 31 | 1F | MAPS.bin |
 | 32 | 20 | MAPS.tab |
 | 33 | 21 | MAPINFO.bin |
