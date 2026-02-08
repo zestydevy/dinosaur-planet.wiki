@@ -32,8 +32,8 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 16 | 10 | FONTS.bin |
 | 17 | 11 | CACHEFON.bin |
 | 18 | 12 | CACHEFON2.bin |
-| 19 | 13 | GAMETEXT.bin |
-| 20 | 14 | GAMETEXT.tab |
+| 19 | 13 | [GAMETEXT.bin](Game%20Text#gametextbin) |
+| 20 | 14 | [GAMETEXT.tab](Game%20Text#gametexttab) |
 | 21 | 15 | GLOBALMAP.bin |
 | 22 | 16 | TABLES.bin |
 | 23 | 17 | TABLES.tab |
