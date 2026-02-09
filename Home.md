@@ -29,7 +29,7 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 13 | 0D | [ANIMCURVES.bin](Sequences#animcurvesbin) |
 | 14 | 0E | [ANIMCURVES.tab](Sequences#animcurvestab) |
 | 15 | 0F | [OBJSEQ2CURVE.tab](Sequences#objseq2curvetab) |
-| 16 | 10 | FONTS.bin |
+| 16 | 10 | [FONTS.bin](Fonts#fontsbin) |
 | 17 | 11 | CACHEFON.bin |
 | 18 | 12 | CACHEFON2.bin |
 | 19 | 13 | [GAMETEXT.bin](Game%20Text#gametextbin) |
