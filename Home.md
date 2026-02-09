@@ -26,9 +26,9 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 10 | 0A | [MUSICACTIONS.bin](Music%20Actions#musicactionsbin) |
 | 11 | 0B | CAMACTIONS.bin |
 | 12 | 0C | LACTIONS.bin |
-| 13 | 0D | ANIMCURVES.bin |
-| 14 | 0E | ANIMCURVES.tab |
-| 15 | 0F | OBJSEQ2CURVE.tab |
+| 13 | 0D | [ANIMCURVES.bin](Sequences#animcurvesbin) |
+| 14 | 0E | [ANIMCURVES.tab](Sequences#animcurvestab) |
+| 15 | 0F | [OBJSEQ2CURVE.tab](Sequences#objseq2curvetab) |
 | 16 | 10 | FONTS.bin |
 | 17 | 11 | CACHEFON.bin |
 | 18 | 12 | CACHEFON2.bin |
@@ -76,8 +76,8 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 60 | 3C | MODLINES.tab |
 | 61 | 3D | SAVEGAME.bin |
 | 62 | 3E | SAVEGAME.tab |
-| 63 | 3F | OBJSEQ.bin |
-| 64 | 40 | OBJSEQ.tab |
+| 63 | 3F | [OBJSEQ.bin](Sequences#objseqbin) |
+| 64 | 40 | [OBJSEQ.tab](Sequences#objseqtab) |
 | 65 | 41 | OBJECTS.tab |
 | 66 | 42 | OBJECTS.bin |
 | 67 | 43 | OBJINDEX.bin |
