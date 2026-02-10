@@ -49,11 +49,11 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 33 | 21 | MAPINFO.bin |
 | 34 | 22 | MAPSETUP.bin |
 | 35 | 23 | MAPSETUP.tab |
-| 36 | 24 | TEX1.bin |
-| 37 | 25 | TEX1.tab |
-| 38 | 26 | TEXTABLE.bin |
-| 39 | 27 | TEX0.bin |
-| 40 | 28 | TEX0.tab |
+| 36 | 24 | [TEX1.bin](Textures#tex0bintex1bin) |
+| 37 | 25 | [TEX1.tab](Textures#tex0tabtex1tab) |
+| 38 | 26 | [TEXTABLE.bin](Textures#textablebin) |
+| 39 | 27 | [TEX0.bin](Textures#tex0bintex1bin) |
+| 40 | 28 | [TEX0.tab](Textures#tex0tabtex1tab) |
 | 41 | 29 | BLOCKS.bin |
 | 42 | 2A | BLOCKS.tab |
 | 43 | 2B | TRKBLK.bin |
