@@ -11,6 +11,7 @@ TEX0.tab and TEX1.tab map texture entries in [TEX0.bin](#tex0bintex1bin) and [TE
 |-|-|-|-|
 | 0x0 | [entry](#texture-tab-entry)\[0\] | u32 | The first texture entry. |
 | - | - | - | - |
+| ... | lastEndOffset | u32 | The end TEX0.bin/TEX1.bin offset of the last texture entry. |
 | ... | eof | u32 | EOF (0xFFFFFFFF) |
 
 ### Texture Tab Entry
@@ -22,6 +23,11 @@ TEX0.tab and TEX1.tab entries contain two fields encoded into a single 32-bit va
 | 23-0 | offset | The TEX0.bin/TEX1.bin offset of the entry. 24-bits. |
 
 ## TEX0.bin/TEX1.bin
+Each entry in TEX0.bin and TEX1.bin defines either a non-animated texture or an animated-texture.
+
+If the texture [has more than one frame](#texture-tab-entry) then the entry starts with an array of [frame headers](#frame-header), which describe the location and size of each frame's data. After the frame headers, the [compressed texture data](#compressed-frame-texture-data) for each frame follows. Note that **the frame header array must contain one extra header** so that the compressed size of the final frame can be calculated.
+
+If the texture only has one frame, then the frame headers are not present and the entry instead starts with the [compressed texture data](#compressed-frame-texture-data) immediately. In this case, the size of the *compressed* data is calculated by subtracting the offset of the [next texture entry](#tex0tabtex1tab) from the offset of the current entry.
 
 ### Frame Header
 Size: 0x8
