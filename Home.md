@@ -37,8 +37,8 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 21 | 15 | GLOBALMAP.bin |
 | 22 | 16 | TABLES.bin |
 | 23 | 17 | TABLES.tab |
-| 24 | 18 | SCREENS.bin |
-| 25 | 19 | SCREENS.tab |
+| 24 | 18 | [SCREENS.bin](Screens#screensbin) |
+| 25 | 19 | [SCREENS.tab](Screens#screenstab) |
 | 26 | 1A | FILE_1A.bin |
 | 27 | 1B | FILE_1B.tab |
 | 28 | 1C | VOXMAP.tab |
