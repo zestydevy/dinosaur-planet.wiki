@@ -20,6 +20,6 @@ SCREENS.bin contains a list of [screens](#screen). The offset of each screen is 
 | Offset | Name | Type | Description |
 |-|-|-|-|
 | 0x0 | width | u16 | The width of the screen in pixels. |
-| 0x2 | width | u16 | The height of the screen in pixels. |
+| 0x2 | height | u16 | The height of the screen in pixels. |
 | - | - | - | - |
 | 0x10 | imageData | ... | The raw [interleaved](Textures#texture-interleaving) [RGBA16](Textures#pixel-format) image data. Note that screens are always fully opaque, therefore the alpha bit has no meaning and is set to 0. |

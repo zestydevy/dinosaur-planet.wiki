@@ -148,8 +148,8 @@ The texture width must be equal to the width of the largest mipmap level. The te
 All TEX0 and TEX1 textures are required to be pre-interleaved because the game loads these textures into TMEM via `gDPLoadBlock` with a `dxt` of 0. Interleaved textures have spans of bytes swapped on odd numbered rows. Even numbered rows are not modified.
 
 Interleaving depends on the [format](#pixel-format):
-- 4-bit, 8-bit, 16-bit: For each 8 bytes in the row, the first 4 bytes and swapped with the last 4 bytes and vice versa.
-- 32-bit: For each 16 bytes in the row, the first 8 bytes and swapped with the last 8 bytes and vice versa.
+- 4-bit, 8-bit, 16-bit: For each 8 bytes in the row, the first 4 bytes are swapped with the last 4 bytes and vice versa.
+- 32-bit: For each 16 bytes in the row, the first 8 bytes are swapped with the last 8 bytes and vice versa.
 
 The same process is used for both interleaving and deinterleaving textures.
 
