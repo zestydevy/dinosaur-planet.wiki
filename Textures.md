@@ -40,7 +40,7 @@ Size: 0x8
 Each frame's texture data is compressed with gzip. The compressed data section starts with a small custom header (not a gzip header), followed by the actual gzip'd bytes.
 
 > [!WARNING]
-> The header is in little-endian!
+> The `uncompressedSize` field is in little-endian here!
 
 | Offset | Name | Type | Description |
 |-|-|-|-|
@@ -49,6 +49,8 @@ Each frame's texture data is compressed with gzip. The compressed data section s
 | 0x5 | compressedData | ... | The gzip compressed texture data. Does not contain a gzip header or trailer. When decompressed, yields the [frame's texture data](#frame-texture-data). |
 
 ### Frame Texture Data
+The texture data for a single frame consists of a `0x20` byte header followed by the raw image bytes.
+
 > [!NOTE]
 > Some parts of the texture header are reserved for use at runtime and are omitted from the following table. These bytes should be zero.
 
@@ -72,7 +74,11 @@ Each frame's texture data is compressed with gzip. The compressed data section s
 | 0x1D | masks | u8 | S-coord wrap mask. |
 | 0x1E | cmt | u8 | T-coord clamp, mirror, wrap. |
 | 0x1F | maskt | u8 | T-coord wrap mask. |
-| 0x20 | imageData | ... | The raw image bytes. Size and contents depend on the [texture format](#texture-format) and [flags](#texture-flags). |
+| 0x20 | imageData | ... | The raw [interleaved](#texture-interleaving) image bytes. Size and contents depend on the [texture format](#texture-format) and [flags](#texture-flags). |
+| ... | colorPalette | ... | The color palette for [color indexed textures](#pixel-format). **Only present for CI4 textures.** Contains 16 RGBA16 encoded colors.  |
+
+> [!WARNING]
+> All TEX0/TEX1 pixel data is [pre-interleaved](#texture-interleaving).
 
 #### Texture Dimensions
 The dimensions (width/height) of textures are split across three `u8` fields. Width and height are 12-bit numbers where the lower 8-bits are specified by the `width` and `height` fields respectively. The upper 4-bits are specified by the `widthHeightHi` field, where the upper 4-bits are for width and the lower 4-bits are for height.
@@ -96,7 +102,7 @@ The format field of textures contains two format specifiers encoded into a singl
 | 4 | IA16 | 16-bit intensity alpha. 1-byte per component. (IA88) |
 | 5 | IA8 | 8-bit intensity alpha. 4-bits per component (IA44) |
 | 6 | IA4 | 4-bit intensity alpha. 3-bit intensity, 1-bit alpha. (IA31) |
-| 7 | CI4 | 4-bit color index with a 16-bit RGBA palette. Each "pixel" is a 4-bit (0-15) index into a color palette. The palette is found immediately after the index data (offset `(width * height) / 2`). See the `RGBA16` format to understand the palette. |
+| 7 | CI4 | 4-bit color index with a 16-bit RGBA palette. Each "pixel" is a 4-bit (0-15) index into a color palette. The palette is found immediately after the index data (offset `(width * height) / 2`) and must contain 16 values. See the `RGBA16` format to understand the palette. |
 
 ##### Transparency Format
 > [!NOTE]
@@ -118,7 +124,7 @@ The format field of textures contains two format specifiers encoded into a singl
 | 3 | 0x8 | | |
 | 4 | 0x10 | | |
 | 5 | 0x20 | | |
-| 6 | 0x40 | | If set, the texture will *also* be loaded into tile 1 (tmem offset depends on format). Incompatible with 0x4000 and 0x8000. |
+| 6 | 0x40 | | If set, the texture will *also* be loaded into tile 1 (TMEM offset depends on format). Incompatible with 0x4000 and 0x8000. |
 | 7 | 0x80 | | |
 | 8 | 0x100 | Mipmaps | See [Mipmaps](#mipmaps). |
 | 9 | 0x200 | | |
@@ -127,16 +133,55 @@ The format field of textures contains two format specifiers encoded into a singl
 | 12 | 0x1000 | | |
 | 13 | 0x2000 | | |
 | 14 | 0x4000 | | |
-| 15 | 0x8000 | | If set, the texture will be loaded into tile 1, tmem 0x100. |
+| 15 | 0x8000 | | If set, the texture will be loaded into tile 1, TMEM 0x100. |
 
 #### Texture Mipmaps
 If the [mipmap flag](#texture-flags) is set, the texture image data contains 4 contiguous mipmap levels (descending in size).
 
-The supported mipmap levels are:
-- Non-RGBA32 textures: 32x32, 16x16, 8x8, 4x4
+The supported mipmap levels and formats are:
+- RGBA16 textures: 32x32, 16x16, 8x8, 4x4
 - RGBA32 textures: 16x16, 8x8, 4x4, 4x4
 
 The texture width must be equal to the width of the largest mipmap level. The texture height must be equal to the height of the largest mipmap level *plus* the number of additional rows needed to contain the pixels of the lower 3 mipmap levels. The additional height is the total number of pixels of each lower mipmap level divided by the largest level's width, rounded up. The lower 3 mipmap levels are not stored as squares, the pixel data is stored contiguously.
+
+#### Texture Interleaving
+All TEX0 and TEX1 textures are required to be pre-interleaved because the game loads these textures into TMEM via `gDPLoadBlock` with a `dxt` of 0. Interleaved textures have spans of bytes swapped on odd numbered rows. Even numbered rows are not modified.
+
+Interleaving depends on the [format](#pixel-format):
+- 4-bit, 8-bit, 16-bit: For each 8 bytes in the row, the first 4 bytes and swapped with the last 4 bytes and vice versa.
+- 32-bit: For each 16 bytes in the row, the first 8 bytes and swapped with the last 8 bytes and vice versa.
+
+The same process is used for both interleaving and deinterleaving textures.
+
+> [!TIP]
+> For mipmapped textures, each mipmap level should be interleaved separately. Don't interleave the combined image data of all 4 levels.
+>
+> For color indexed textures, only the index pixels are interleaved. Don't interleave the palette.
+
+Pseudocode:
+```
+width_size = width * (bpp / 8)
+for y in 0..height:
+    row_start = y * width_size
+    row_end = row_start + width_size
+    if y % 2 == 0:
+        out[row_start:row_end] = in[row_start:row_end]
+    else:
+        x = row_start
+        while x < row_end:
+            start = x
+            mid = x + (stride / 2)
+            end = x + stride
+            out[start:mid] = in[mid:end]
+            out[mid:end] = in[start:mid]
+            x += stride
+```
+Where:
+- `width` and `height` are the width/height of the texture in pixels respectively.
+- `bpp` is the number of bits per pixel.
+- `stride` is:
+    - `8` for 4-bit, 8-bit, and 16-bit textures.
+    - `16` for 32-bit textures.
 
 ## TEXTABLE.bin
 TEXTABLE.bin maps texture IDs to an index for either TEX0.tab or TEX1.tab.
