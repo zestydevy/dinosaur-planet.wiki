@@ -123,7 +123,7 @@ The format field of textures contains two format specifiers encoded into a singl
 |-|-|-|-|
 | 0 | 0x1 | ForceAntiAliasing | Force the texture's primitive to be anti-aliased. Probably shouldn't be set in ROM. |
 | - | - | - | - |
-| 6 | 0x40 | TwoFrameBlend | A two-frame texture that can be blended together such that frame 0 can be transitioned into frame 1 and vice versa. If set, a second display list is created for the texture that loads it into tile 1 so that the color combiner can then be used to blend between tile 0 and 1. Both frames must have this flag set. Texture must be able to fit in TMEM twice (< 2048 bytes for RGBA18, I8, I4, IA16, IA8, IA4. < 1024 bytes for CI4). Incompatible with `CompositeOverlay` and `CompositeOverlay`. |
+| 6 | 0x40 | TwoFrameBlend | A two-frame texture that can be blended together such that frame 0 can be transitioned into frame 1 and vice versa. If set, a second display list is created for the texture that loads it into tile 1 so that the color combiner can then be used to blend between tile 0 and 1. Both frames must have this flag set. Texture must be able to fit in TMEM twice (< 2048 bytes for RGBA16, I8, I4, IA16, IA8, IA4. < 1024 bytes for CI4). Incompatible with `CompositeOverlay` and `CompositeOverlay`. |
 | 7 | 0x80 | Cutout | Intended for invisible primitives where the texture represents the edges instead of the primitive itself (i.e. a texture that has regions of 0 alpha to "cut out" an image). Note that the edges of the cutout can be pre-antialiased with partial transparency (however those pixels will not be alpha blended in a way that shows real transparency). |
 | 8 | 0x100 | Mipmaps | See [Mipmaps](#mipmaps). Incompatible with `CompositeOverlay` and `CompositeOverlay`. |
 | - | - | - | - |
