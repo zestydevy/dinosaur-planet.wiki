@@ -45,7 +45,7 @@ Each frame's texture data is compressed with gzip. The compressed data section s
 | Offset | Name | Type | Description |
 |-|-|-|-|
 | 0x0 | uncompressedSize | s32le | The total byte size of the texture data when uncompressed. **Little-endian!** |
-| 0x4 | | u8 |  |
+| 0x4 | | u8 | Unknown. Can be safely set to zero. |
 | 0x5 | compressedData | ... | The gzip compressed texture data. Does not contain a gzip header or trailer. When decompressed, yields the [frame's texture data](#frame-texture-data). |
 
 ### Frame Texture Data
@@ -59,21 +59,21 @@ The texture data for a single frame consists of a `0x20` byte header followed by
 | 0x0 | width | u8 | The lower 8-bits of the width of the texture in pixels. See [Texture Dimensions](#texture-dimensions). |
 | 0x1 | height | u8 | The lower 8-bits of the height of the texture in pixels. See [Texture Dimensions](#texture-dimensions). |
 | 0x2 | format | u8 | The format of the texture, split into two nybbles. See [Texture Format](#texture-format). |
-| 0x3 |  | u8 | |
-| 0x4 |  | u8 | |
+| 0x3 | spriteX | s8 | X offset of texture when drawn as a sprite. Unused? |
+| 0x4 | spriteY | s8 | Y offset of texture when drawn as a sprite. Unused? |
 | 0x5 | refCount | u8 | **Must be set to 1**. Used at runtime. |
 | 0x6 | flags | s16 | See [Texture Flags](#texture-flags). |
 | - | - | - | - |
 | 0xC | animDuration | u16 | Frame count * 256. Only set for the first frame. Subsequent frames should have a value of 1. If this is not an animated texture, this should also be set to 1. <br/> Note: This is recalculated at runtime and the value in ROM is ignored. |
 | 0xE | animSpeed | u16 | Frames per 60th of a second * 256. |
 | - | - | - | - |
-| 0x18 | | s16 | |
-| 0x1A | | u8 | |
+| 0x18 | sizeBytes | s16 | The size of `imageData` in bytes, 16-byte aligned. Includes all mipmap levels. Does **not** include the size of `colorPalette`. Note that this field is too small to hold the size of some texture setups and the value will wrap and/or become negative in those cases. This is only a problem for RGBA32 textures with the [`TwoFrameBlend` flag](#texture-flags) set. |
+| 0x1A | | u8 | Unknown. Can be safely set to zero. |
 | 0x1B | widthHeightHi | u8 | The upper 4-bits of the width and height. See [Texture Dimensions](#texture-dimensions). |
-| 0x1C | cms | u8 | S-coord clamp, mirror, wrap. |
-| 0x1D | masks | u8 | S-coord wrap mask. |
-| 0x1E | cmt | u8 | T-coord clamp, mirror, wrap. |
-| 0x1F | maskt | u8 | T-coord wrap mask. |
+| 0x1C | cms | u8 | S-coord clamp, wrap, mirror flags. See [Texture Clamp/Wrap/Mirror](#texture-clampwrapmirror). |
+| 0x1D | masks | u8 | S-coord wrap mask number. See [Texture Wrap Mask](#texture-wrap-mask). |
+| 0x1E | cmt | u8 | T-coord clamp, wrap, mirror flags. See [Texture Clamp/Wrap/Mirror](#texture-clampwrapmirror). |
+| 0x1F | maskt | u8 | T-coord wrap mask number. See [Texture Wrap Mask](#texture-wrap-mask). |
 | 0x20 | imageData | ... | The raw [interleaved](#texture-interleaving) image bytes. Size and contents depend on the [texture format](#texture-format) and [flags](#texture-flags). |
 | ... | colorPalette | ... | The color palette for [color indexed textures](#pixel-format). **Only present for CI4 textures.** Contains 16 RGBA16 encoded colors.  |
 
@@ -102,7 +102,7 @@ The format field of textures contains two format specifiers encoded into a singl
 | 4 | IA16 | 16-bit intensity alpha. 1-byte per component. (IA88) |
 | 5 | IA8 | 8-bit intensity alpha. 4-bits per component (IA44) |
 | 6 | IA4 | 4-bit intensity alpha. 3-bit intensity, 1-bit alpha. (IA31) |
-| 7 | CI4 | 4-bit color index with a 16-bit RGBA palette. Each "pixel" is a 4-bit (0-15) index into a color palette. The palette is found immediately after the index data (offset `(width * height) / 2`) and must contain 16 values. See the `RGBA16` format to understand the palette. |
+| 7 | CI4 | 4-bit color index with a 16-bit RGBA palette. Each "pixel" is a 4-bit (0-15) index into a color palette. The palette is found immediately after the index data (offset `(width * height) / 2`) and must contain 16 values. See the `RGBA16` format to understand the palette. Incompatible with the [composite texture flags](#texture-flags). |
 
 ##### Transparency Format
 > [!NOTE]
@@ -116,33 +116,32 @@ The format field of textures contains two format specifiers encoded into a singl
 | 3 | Opaque 2 | |
 
 #### Texture Flags
+> [!NOTE]
+> Texture flags are a subset of the game's "render flags" enum. The table below only lists the flags that are meant to be set in ROM for textures. Other bits should be 0 and will have side effects if set.
+
 | Bit | Mask | Name | Description |
 |-|-|-|-|
-| 0 | 0x1 | | |
-| 1 | 0x2 | | |
-| 2 | 0x4 | SemiTransparent | Texture supports transparency. **Set at runtime, do not set in ROM.** |
-| 3 | 0x8 | | |
-| 4 | 0x10 | | |
-| 5 | 0x20 | | |
-| 6 | 0x40 | | If set, the texture will *also* be loaded into tile 1 (TMEM offset depends on format). Incompatible with 0x4000 and 0x8000. |
-| 7 | 0x80 | | |
-| 8 | 0x100 | Mipmaps | See [Mipmaps](#mipmaps). |
-| 9 | 0x200 | | |
-| 10 | 0x400 | | |
-| 11 | 0x800 | | |
-| 12 | 0x1000 | | |
-| 13 | 0x2000 | | |
-| 14 | 0x4000 | | |
-| 15 | 0x8000 | | If set, the texture will be loaded into tile 1, TMEM 0x100. |
+| 0 | 0x1 | ForceAntiAliasing | Force the texture's primitive to be anti-aliased. Probably shouldn't be set in ROM. |
+| - | - | - | - |
+| 6 | 0x40 | TwoFrameBlend | A two-frame texture that can be blended together such that frame 0 can be transitioned into frame 1 and vice versa. If set, a second display list is created for the texture that loads it into tile 1 so that the color combiner can then be used to blend between tile 0 and 1. Both frames must have this flag set. Texture must be able to fit in TMEM twice (< 2048 bytes for RGBA18, I8, I4, IA16, IA8, IA4. < 1024 bytes for CI4). Incompatible with `CompositeOverlay` and `CompositeOverlay`. |
+| 7 | 0x80 | Cutout | Intended for invisible primitives where the texture represents the edges instead of the primitive itself (i.e. a texture that has regions of 0 alpha to "cut out" an image). Note that the edges of the cutout can be pre-antialiased with partial transparency (however those pixels will not be alpha blended in a way that shows real transparency). |
+| 8 | 0x100 | Mipmaps | See [Mipmaps](#mipmaps). Incompatible with `CompositeOverlay` and `CompositeOverlay`. |
+| - | - | - | - |
+| 14 | 0x4000 | CompositeBase* | Intended to be rendered with a `CompositeOverlay` texture on the same primitive. Texture will be loaded into tile 0. Incompatible with flags `TwoFrameBlend`, `Mipmaps`, and the [CI4 format](#pixel-format). |
+| 15 | 0x8000 | CompositeOverlay* | Intended to be rendered with a `CompositeBase` texture on the same primitive. Texture will be loaded into tile 1. Incompatible with flags `TwoFrameBlend`, `Mipmaps`, and the [CI4 format](#pixel-format). |
+
+\* `CompositeBase` and `CompositeOverlay` are mutually exclusive, do not set both flags on the same texture.
 
 #### Texture Mipmaps
-If the [mipmap flag](#texture-flags) is set, the texture image data contains 4 contiguous mipmap levels (descending in size).
+If the [mipmap flag](#texture-flags) is set, the texture image data contains 4 contiguous mipmap levels (descending in size, in order).
 
 The supported mipmap levels and formats are:
 - RGBA16 textures: 32x32, 16x16, 8x8, 4x4
 - RGBA32 textures: 16x16, 8x8, 4x4, 4x4
 
-The texture width must be equal to the width of the largest mipmap level. The texture height must be equal to the height of the largest mipmap level *plus* the number of additional rows needed to contain the pixels of the lower 3 mipmap levels. The additional height is the total number of pixels of each lower mipmap level divided by the largest level's width, rounded up. The lower 3 mipmap levels are not stored as squares, the pixel data is stored contiguously.
+The texture width must be equal to the width of the largest mipmap level. The texture height must be equal to the height of the largest mipmap level *plus* the number of additional rows needed to contain the pixels of the lower 3 mipmap levels. The additional height is the total number of pixels of each lower mipmap level divided by the largest level's width, rounded up. 
+
+Note that the lower 3 levels *do not* have their rows padded to width of the largest level's width (e.g. a level 1 mip that is 16x16 will not appear square if displayed at the level 0 mip size 32x32). The pixel data is stored contiguously with no gaps for all levels.
 
 #### Texture Interleaving
 All TEX0 and TEX1 textures are required to be pre-interleaved because the game loads these textures into TMEM via `gDPLoadBlock` with a `dxt` of 0. Interleaved textures have spans of bytes swapped on odd numbered rows. Even numbered rows are not modified.
@@ -182,6 +181,18 @@ Where:
 - `stride` is:
     - `8` for 4-bit, 8-bit, and 16-bit textures.
     - `16` for 32-bit textures.
+
+#### Texture Clamp/Wrap/Mirror
+The texture [cms and cmt](#frame-texture-data) fields specify the clamp, wrap, and mirror flags for the S and T axes respectively. These are 2-bit bitfields.
+| Bit | Mask | Description |
+|-|-|-|
+| 0 | 0x1 | 0 = No Mirror, 1 = Mirror |
+| 1 | 0x2 | 0 = Wrap, 1 = Clamp |
+
+#### Texture Wrap Mask
+The texture [masks and maskt](#frame-texture-data) fields specify the wrap position when [wrapping](#texture-clampwrapmirror) is enabled. The value is a number from 1-15, which specifies the number of low-order bits of the S and T texel coordinates that are used for texture sampling. If wrapping is *not* enabled, the value should be 0 to indicate clamping instead.
+
+For example, a value of 5 would create the mask 0x1F (0b00011111) which would wrap a texture with a 32x32 boundary.
 
 ## TEXTABLE.bin
 TEXTABLE.bin maps texture IDs to an index for either TEX0.tab or TEX1.tab.
