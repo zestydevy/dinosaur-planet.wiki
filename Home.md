@@ -68,7 +68,7 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 52 | 34 | ANIM.bin |
 | 53 | 35 | AMAP.tab |
 | 54 | 36 | AMAP.bin |
-| 55 | 37 | BITTABLE.bin |
+| 55 | 37 | [BITTABLE.bin](Bit%20Table#bittablebin) |
 | 56 | 38 | WEAPONDATA.bin |
 | 57 | 39 | VOXOBJ.tab |
 | 58 | 3A | VOXOBJ.bin |
