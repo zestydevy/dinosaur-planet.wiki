@@ -45,7 +45,7 @@ Each frame's texture data is compressed with gzip. The compressed data section s
 | Offset | Name | Type | Description |
 |-|-|-|-|
 | 0x0 | uncompressedSize | s32le | The total byte size of the texture data when uncompressed. **Little-endian!** |
-| 0x4 | | u8 | Unknown. Can be safely set to zero. |
+| 0x4 | | u8 | Unknown. Can safely be set to zero. |
 | 0x5 | compressedData | ... | The gzip compressed texture data. Does not contain a gzip header or trailer. When decompressed, yields the [frame's texture data](#frame-texture-data). |
 
 ### Frame Texture Data
@@ -68,7 +68,7 @@ The texture data for a single frame consists of a `0x20` byte header followed by
 | 0xE | animSpeed | u16 | Frames per 60th of a second * 256. |
 | - | - | - | - |
 | 0x18 | sizeBytes | s16 | The size of `imageData` in bytes, 16-byte aligned. Includes all mipmap levels. Does **not** include the size of `colorPalette`. Note that this field is too small to hold the size of some texture setups and the value will wrap and/or become negative in those cases. This is only a problem for RGBA32 textures with the [`TwoFrameBlend` flag](#texture-flags) set. |
-| 0x1A | | u8 | Unknown. Can be safely set to zero. |
+| 0x1A | | u8 | Unknown. Can safely be set to zero. |
 | 0x1B | widthHeightHi | u8 | The upper 4-bits of the width and height. See [Texture Dimensions](#texture-dimensions). |
 | 0x1C | cms | u8 | S-coord clamp, wrap, mirror flags. See [Texture Clamp/Wrap/Mirror](#texture-clampwrapmirror). |
 | 0x1D | masks | u8 | S-coord wrap mask number. See [Texture Wrap Mask](#texture-wrap-mask). |
@@ -123,9 +123,9 @@ The format field of textures contains two format specifiers encoded into a singl
 |-|-|-|-|
 | 0 | 0x1 | ForceAntiAliasing | Force the texture's primitive to be anti-aliased. Probably shouldn't be set in ROM. |
 | - | - | - | - |
-| 6 | 0x40 | TwoFrameBlend | A two-frame texture that can be blended together such that frame 0 can be transitioned into frame 1 and vice versa. If set, a second display list is created for the texture that loads it into tile 1 so that the color combiner can then be used to blend between tile 0 and 1. Both frames must have this flag set. Texture must be able to fit in TMEM twice (< 2048 bytes for RGBA16, I8, I4, IA16, IA8, IA4. < 1024 bytes for CI4). Incompatible with `CompositeOverlay` and `CompositeOverlay`. |
+| 6 | 0x40 | TwoFrameBlend | A two-frame texture that can be blended together such that frame 0 can be transitioned into frame 1 and vice versa. Sometimes referred to as a "morph". If set, a second display list is created for the texture that loads it into tile 1 so that the color combiner can then be used to blend between tile 0 and 1. Both frames must have this flag set. Texture must be able to fit in TMEM twice (< 2048 bytes for RGBA16, I8, I4, IA16, IA8, IA4. < 1024 bytes for CI4). Incompatible with `CompositeBase` and `CompositeOverlay`. |
 | 7 | 0x80 | Cutout | Intended for invisible primitives where the texture represents the edges instead of the primitive itself (i.e. a texture that has regions of 0 alpha to "cut out" an image). Note that the edges of the cutout can be pre-antialiased with partial transparency (however those pixels will not be alpha blended in a way that shows real transparency). |
-| 8 | 0x100 | Mipmaps | See [Mipmaps](#mipmaps). Incompatible with `CompositeOverlay` and `CompositeOverlay`. |
+| 8 | 0x100 | Mipmaps | See [Mipmaps](#mipmaps). Incompatible with `CompositeBase` and `CompositeOverlay`. |
 | - | - | - | - |
 | 14 | 0x4000 | CompositeBase* | Intended to be rendered with a `CompositeOverlay` texture on the same primitive. Texture will be loaded into tile 0. Incompatible with flags `TwoFrameBlend`, `Mipmaps`, and the [CI4 format](#pixel-format). |
 | 15 | 0x8000 | CompositeOverlay* | Intended to be rendered with a `CompositeBase` texture on the same primitive. Texture will be loaded into tile 1. Incompatible with flags `TwoFrameBlend`, `Mipmaps`, and the [CI4 format](#pixel-format). |
