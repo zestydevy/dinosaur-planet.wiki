@@ -96,12 +96,13 @@ Size: 0x8
 ## OBJSEQ2CURVE.tab
 OBJSEQ2CURVE.tab specifies the [curves](#animcurvestab) used by each [object sequence](#objseqtab). For each object sequence (i.e. each [OBJSEQ.tab](#objseqtab) entry), OBJSEQ2CURVE.tab contains an [ANIMCURVES.tab](#animcurvestab) index, which is the curve of the first actor in the object sequence. The following curve entries are the curves for remaining actors in the object sequence, in order (if there's more than one actor).
 
-OBJSEQ.tab and OBJSEQ2CURVE.tab must contain the same number of entries.
+OBJSEQ.tab and OBJSEQ2CURVE.tab should contain the same number of entries.
 
 | Offset | Type | Description |
 |-|-|-|
-| 0x0 | u16 | The [ANIMCURVES.tab](#animcurvestab) index of the first [OBJSEQ.tab](#objseqtab) entry. |
+| 0x0 | u16 | The start [ANIMCURVES.tab](#animcurvestab) index of the first [OBJSEQ.tab](#objseqtab) entry. |
 | ... | u16 | etc... |
+| ... | u16 | End curve index of the last sequence. |
 | ... | u16 | EOF (0xFFFF) |
 
 ## OBJSEQ.tab
