@@ -88,4 +88,4 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 72 | 48 | [DLLSIMPORTTAB.bin](DLLs#dllsimporttabbin) |
 | 73 | 49 | ENVFXACTIONS.bin |
 
-* The `CACHEFON` files are likely called `CACHEFONTSTAB.bin` and `CACHEFONTSTEX.bin` but it's not clear which is which since both are empty and unused in the December 2000 prototype. These names are inferred from the SFA kiosk disk.
+\* The `CACHEFON` files are likely called `CACHEFONTSTAB.bin` and `CACHEFONTSTEX.bin` but it's not clear which is which since both are empty and unused in the December 2000 prototype. These names are inferred from the SFA kiosk disk.
