@@ -30,8 +30,8 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 14 | 0E | [ANIMCURVES.tab](Sequences#animcurvestab) |
 | 15 | 0F | [OBJSEQ2CURVE.tab](Sequences#objseq2curvetab) |
 | 16 | 10 | [FONTS.bin](Fonts#fontsbin) |
-| 17 | 11 | CACHEFON.bin |
-| 18 | 12 | CACHEFON2.bin |
+| 17 | 11 | CACHEFON.bin* |
+| 18 | 12 | CACHEFON2.bin* |
 | 19 | 13 | [GAMETEXT.bin](Game%20Text#gametextbin) |
 | 20 | 14 | [GAMETEXT.tab](Game%20Text#gametexttab) |
 | 21 | 15 | GLOBALMAP.bin |
@@ -87,3 +87,5 @@ The game contains a "file system" for assets at ROM offset `0xA4970`. The file s
 | 71 | 47 | [DLLS.tab](DLLs#dllstab) |
 | 72 | 48 | [DLLSIMPORTTAB.bin](DLLs#dllsimporttabbin) |
 | 73 | 49 | ENVFXACTIONS.bin |
+
+* The `CACHEFON` files are likely called `CACHEFONTSTAB.bin` and `CACHEFONTSTEX.bin` but it's not clear which is which since both are empty and unused in the December 2000 prototype. These names are inferred from the SFA kiosk disk.
